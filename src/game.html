@@ -1026,6 +1026,7 @@ $('#btn-share').onclick = async () => {
     try {
       if (window.Android && Android.shareImage) { Android.shareImage(url.split(',')[1], text); return; }
       const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      if (IN_ARTIFACT) { const dl = await claude.use('downloads'); if (dl) { await dl.save({ filename: 'al-oto-gal.png', data: blob }); return; } }
       const file = new File([blob], 'al-oto-gal.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
       const a = document.createElement('a'); a.href = url; a.download = 'al-oto-gal.png'; document.body.appendChild(a); a.click(); a.remove();
